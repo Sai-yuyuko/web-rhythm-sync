@@ -1,0 +1,11 @@
+{
+  "name": "web-rhythm-sync",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Minimal Web Audio clock synchronization and latency calibration demo, tests, and write-up.",
+  "scripts": {
+    "test": "node --test"
+  },
+  "license": "MIT"
+}

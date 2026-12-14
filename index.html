@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>web-rhythm-sync · Web Audio Clock & Latency Calibration Demo</title>
+  <link rel="stylesheet" href="./demo.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="hero">
+      <p class="eyebrow">WEB AUDIO CLOCK · LATENCY CALIBRATION</p>
+      <h1>web-rhythm-sync</h1>
+      <p class="lead">
+        Minimal interactive demo for single-clock Web Audio rhythm synchronization and
+        MAD-filtered latency calibration. Zero dependencies, pure synthesized audio.
+      </p>
+      <nav class="links" aria-label="Project links">
+        <a href="https://github.com/Sai-yuyuko/web-rhythm-sync" target="_blank" rel="noreferrer">GitHub Repo ↗</a>
+        <a href="https://github.com/Sai-yuyuko/web-rhythm-sync/blob/main/ARTICLE.md" target="_blank" rel="noreferrer">Read Article ↗</a>
+        <a href="https://saigyouji.me" target="_blank" rel="noreferrer">saigyouji.me ↗</a>
+      </nav>
+    </header>
+
+    <section class="card" aria-labelledby="offset-heading">
+      <div class="card-head">
+        <h2 id="offset-heading">Saved Offset</h2>
+        <span id="saved-offset" class="pill">0 ms</span>
+      </div>
+      <div class="controls-row">
+        <label class="slider-group" for="offset-slider">
+          <span>Manual offset (<strong id="slider-readout">0 ms</strong>)</span>
+          <input id="offset-slider" type="range" min="-200" max="400" step="5" value="0">
+        </label>
+        <button id="reset-btn" class="btn btn-ghost" type="button">Reset</button>
+      </div>
+      <div class="meta-grid" aria-live="polite">
+        <div>
+          <span class="meta-label">AudioContext.baseLatency</span>
+          <strong id="base-latency">—</strong>
+        </div>
+        <div>
+          <span class="meta-label">AudioContext.outputLatency</span>
+          <strong id="output-latency">—</strong>
+        </div>
+        <div>
+          <span class="meta-label">Clock source</span>
+          <strong>ctx.currentTime</strong>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="cal-heading">
+      <div class="card-head">
+        <h2 id="cal-heading">1. Latency Calibration</h2>
+        <span id="cal-status" class="status">Idle</span>
+      </div>
+      <p class="hint">
+        Listen to 4 count-in clicks (100 BPM), then tap <strong>Space</strong> or the button below on the beat for 8 clicks.
+      </p>
+
+      <div class="beat-dots" id="beat-dots" aria-hidden="true">
+        <span></span><span></span><span></span><span></span>
+      </div>
+
+      <div class="action-row">
+        <button id="start-cal" class="btn btn-primary" type="button">Start Calibration</button>
+        <button id="tap-cal" class="btn btn-tap" type="button" disabled>Tap on Beat (Space)</button>
+        <button id="stop-cal" class="btn btn-ghost" type="button" hidden>Stop</button>
+      </div>
+
+      <div id="tap-log" class="tap-log" aria-live="polite"></div>
+
+      <div id="cal-result" class="result-box" hidden>
+        <div class="stats-grid">
+          <div>
+            <span class="meta-label">Mean</span>
+            <strong id="res-mean">—</strong>
+          </div>
+          <div>
+            <span class="meta-label">Median (applied)</span>
+            <strong id="res-median" class="accent">—</strong>
+          </div>
+          <div>
+            <span class="meta-label">Std. deviation</span>
+            <strong id="res-spread">—</strong>
+          </div>
+          <div>
+            <span class="meta-label">Samples used</span>
+            <strong id="res-used">—</strong>
+          </div>
+        </div>
+        <p id="res-note" class="result-note"></p>
+        <div class="action-row">
+          <button id="apply-cal" class="btn btn-primary" type="button" hidden>Apply Median</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="sync-heading">
+      <div class="card-head">
+        <h2 id="sync-heading">2. Feel the Sync Difference</h2>
+        <label class="toggle">
+          <input id="use-offset" type="checkbox" checked>
+          <span>Apply saved offset</span>
+        </label>
+      </div>
+      <p class="hint">
+        16 beats at 100 BPM rendered directly from <code>ctx.currentTime - startAt - offset</code>.
+        Toggle the checkbox to compare <code>0 ms</code> against your measured offset.
+      </p>
+
+      <canvas id="sync-canvas" width="640" height="120" aria-label="Visual rhythm sync track"></canvas>
+
+      <div class="sync-readout">
+        <strong id="sync-grade" class="grade">—</strong>
+        <span id="sync-delta" class="delta">Press Start, then tap Space or the pad below</span>
+      </div>
+
+      <div class="action-row">
+        <button id="start-sync" class="btn btn-primary" type="button">Start Sync Test</button>
+        <button id="tap-sync" class="btn btn-tap" type="button" disabled>Hit Beat (Space)</button>
+        <button id="stop-sync" class="btn btn-ghost" type="button" hidden>Stop</button>
+      </div>
+    </section>
+
+    <footer class="foot">
+      Code licensed under MIT · Article licensed under CC BY 4.0 · Synthesized Web Audio only.
+    </footer>
+  </main>
+
+  <script type="module" src="./demo.js"></script>
+</body>
+</html>
